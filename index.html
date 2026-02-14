@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff416c,#6a0572);
+  color:white;
+  text-align:center;
+}
+
+/* Cinematic bars */
+body:before, body:after{
+  content:"";
+  position:fixed;
+  left:0;
+  width:100%;
+  height:35px;
+  background:black;
+  z-index:10;
+}
+body:before{top:0;}
+body:after{bottom:0;}
+
+/* Intro card */
+.glass{
+  width:min(90vw,420px);
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 25px rgba(0,0,0,.3);
+  animation:fadeIn 1s ease;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+  font-size:16px;
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:12px 20px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* hearts background */
+.heart{
+  position:absolute;
+  animation:floatUp linear infinite;
+  opacity:.7;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-15vh);opacity:0;}
+}
+
+/* Loading */
+#loading{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  font-size:clamp(1rem,4vw,1.4rem);
+}
+.bar{
+  margin-top:15px;
+  width:70vw;
+  max-width:300px;
+  height:12px;
+  background:rgba(255,255,255,.3);
+  border-radius:20px;
+  overflow:hidden;
+}
+.fill{
+  width:0%;
+  height:100%;
+  background:#ffd166;
+  transition:.2s;
+}
+
+/* fireworks */
+.firework{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:yellow;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+
+.cat{
+  width:min(55vw,220px);
+  margin-top:15px;
+}
+
+.final{
+  font-size:clamp(1.2rem,5vw,2rem);
+  max-width:90vw;
+  margin-top:10px;
+}
+
+/* YES NO buttons */
+.choice{
+  margin-top:20px;
+  position:relative;
+  height:150px;
+  width:min(90vw,350px);
+}
+
+#yesBtn{
+  background:#4CAF50;
+  color:white;
+  position:absolute;
+  left:20%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  transition:.3s;
+}
+
+#noBtn{
+  background:#ff4b5c;
+  color:white;
+  position:absolute;
+  left:75%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  transition:.2s;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(.8);}
+  to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass" id="main">
+  <h2>Before we begin… 💌</h2>
+  <p>What is your name?</p>
+  <input id="nameInput" placeholder="Enter your name"
+    onkeypress="if(event.key==='Enter') start()">
+  <button onclick="start()" style="margin-top:15px;background:#ff4b7d;color:white;">Continue ❤️</button>
+</div>
+
+<div id="loading">
+  <div>😂 Calculating love compatibility...</div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_6e0e6f98e3.mp3?filename=romantic-background-123566.mp3">
+</audio>
+
+<script>
+const yourName = "Sathwik";
+let yesSize = 1;
+
+/* floating hearts */
+for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*20)+"px";
+  h.style.animationDuration=(5+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+
+/* fireworks */
+function fireworks(count=150){
+  for(let i=0;i<count;i++){
+    let fw=document.createElement("div");
+    fw.className="firework";
+    fw.style.left=window.innerWidth/2+"px";
+    fw.style.top=window.innerHeight/2+"px";
+    fw.style.setProperty('--x',(Math.random()-0.5)*700+"px");
+    fw.style.setProperty('--y',(Math.random()-0.5)*700+"px");
+    document.body.appendChild(fw);
+  }
+}
+
+function start(){
+  document.getElementById("main").style.display="none";
+  document.getElementById("loading").style.display="flex";
+  document.getElementById("music").play();
+
+  let p=0;
+  let fill=document.getElementById("fill");
+
+  let loader=setInterval(()=>{
+    p+=Math.random()*20;
+    fill.style.width=Math.min(p,100)+"%";
+    if(p>=100){
+      clearInterval(loader);
+      reveal();
+    }
+  },250);
+}
+
+function reveal(){
+  document.getElementById("loading").style.display="none";
+  fireworks();
+
+  const cat=document.createElement("img");
+  cat.src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif";
+  cat.className="cat";
+  document.body.appendChild(cat);
+
+  const msg=document.createElement("div");
+  msg.className="final";
+  msg.innerHTML =
+    "YAYYYYYY 😭💛<br><br>" +
+    "Best decision ever.<br>" +
+    "Love, "+yourName+" 💌<br><br>" +
+    "😂 Also… you’re officially stuck with me now.";
+  document.body.appendChild(msg);
+
+  // YES / NO area
+  const choice=document.createElement("div");
+  choice.className="choice";
+  choice.innerHTML = `
+    <button id="yesBtn">YES ❤️</button>
+    <button id="noBtn">NO 🙈</button>
+  `;
+  document.body.appendChild(choice);
+
+  const yesBtn=document.getElementById("yesBtn");
+  const noBtn=document.getElementById("noBtn");
+
+  function moveNo(){
+    // move NO button randomly
+    noBtn.style.left = (10 + Math.random()*80) + "%";
+    noBtn.style.top  = (20 + Math.random()*60) + "%";
+
+    // yes button grows
+    yesSize += 0.15;
+    yesBtn.style.transform =
+      `translate(-50%,-50%) scale(${yesSize})`;
+  }
+
+  // works for touch + mouse
+  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("touchstart", e=>{
+    e.preventDefault();
+    moveNo();
+  });
+
+  yesBtn.onclick = ()=>{
+    fireworks(220);
+    alert("Good choice 😄❤️");
+  };
+}
+</script>
+
+</body>
+</html>
